@@ -11,7 +11,7 @@ type EnrollmentRow = {
     id: string;
     title: string;
     description: string | null;
-  } | null;
+  }[] | null;
 };
 
 type LessonRow = {
@@ -169,6 +169,7 @@ export default function StudentPage() {
     });
 
     return enrollments.map((enrollment) => {
+      const courseInfo = enrollment.course?.[0] ?? null;
       const totalLessons = lessonCountByCourse.get(enrollment.course_id) ?? 0;
       const completedLessons = completedByCourse.get(enrollment.course_id) ?? 0;
       const progressPct = totalLessons
@@ -176,6 +177,7 @@ export default function StudentPage() {
         : 0;
       return {
         ...enrollment,
+        courseInfo,
         totalLessons,
         completedLessons,
         progressPct,
@@ -447,10 +449,10 @@ export default function StudentPage() {
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <h3 className="text-base font-semibold">
-                        {course.course?.title ?? "Untitled course"}
+                        {course.courseInfo?.title ?? "Untitled course"}
                       </h3>
                       <p className="mt-1 text-xs text-slate-400">
-                        {course.course?.description ?? "No description provided."}
+                        {course.courseInfo?.description ?? "No description provided."}
                       </p>
                     </div>
                     <div className="flex flex-col items-end gap-2">
@@ -568,10 +570,10 @@ export default function StudentPage() {
                       <tr key={course.course_id} className="bg-slate-950/40">
                         <td className="px-4 py-3">
                           <p className="text-sm text-white">
-                            {course.course?.title ?? "Untitled course"}
+                            {course.courseInfo?.title ?? "Untitled course"}
                           </p>
                           <p className="text-[11px] text-slate-500">
-                            {course.course?.description ?? "No description provided."}
+                            {course.courseInfo?.description ?? "No description provided."}
                           </p>
                         </td>
                         <td className="px-4 py-3">
