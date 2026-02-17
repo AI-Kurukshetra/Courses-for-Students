@@ -26,7 +26,7 @@ type LessonProgressRow = {
   completed: boolean | null;
   lessons?: {
     course_id: string;
-  } | null;
+  }[] | null;
 };
 
 type NotificationRow = {
@@ -161,7 +161,7 @@ export default function StudentPage() {
 
     const completedByCourse = new Map<string, number>();
     progressRows.forEach((row) => {
-      const courseId = row.lessons?.course_id;
+      const courseId = row.lessons?.[0]?.course_id;
       if (!courseId) return;
       if (row.completed) {
         completedByCourse.set(courseId, (completedByCourse.get(courseId) ?? 0) + 1);
